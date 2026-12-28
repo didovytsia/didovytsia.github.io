@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Дідовиця, електроенергія</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com">
+<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Дідовиця, електроенергія</title><link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" sizes="512x512" href="icon.png"><meta name="apple-mobile-web-app-title" content="Дідовиця"><meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f2f5f9;--card:#fff;--ink:#16263a;--mut:#617186;--line:#e4eaf1;--act:#1f5fae;--tint:#e9f1fb;--ok:#17734a;--okb:#e4f5ec;--bad:#b3261e;--badb:#fdeceb;--warn:#7d5200;--warnb:#fff3d8}
@@ -58,7 +58,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
 <section id="g" hidden></section><section id="s" hidden><div class="two" id="two"><div id="lst"><div class="f"><input id="q" type="search" placeholder="ID або прізвище" aria-label="Пошук абонента"><span id="fs" style="display:contents"></span></div><div id="li"></div></div><div id="det"></div></div></section>
 <section id="z" hidden></section><section id="x" hidden></section><section id="c" hidden></section><section id="p" hidden></section><section id="a" hidden></section></main>
 <script>{
-const H=/^#([\w-]{20,})\.(\w{20,})$/.exec(location.hash)||[],KEY=H[2]||'',$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const H=/^#(?:([\w-]{20,})\.)?(\w{16,})$/.exec(location.hash)||[],KEY=H[2]||'',$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const N=(v,d=0)=>v==null?'–':new Intl.NumberFormat('uk-UA',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v);
 const MN=['січень','лютий','березень','квітень','травень','червень','липень','серпень','вересень','жовтень','листопад','грудень'],MS=['січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'];
 const mn=m=>MN[m.slice(5)-1]+' '+m.slice(0,4),dt=d=>d?d.split('-').reverse().join('.'):'';
@@ -66,7 +66,7 @@ let D,tab='o',flt='all',grp='ND',Q={o:'',z:'',x:'',p:''},cur=null,busy=0;
 const miss=s=>s.meters.some(m=>m.missing),odd=s=>s.meters.some(m=>m.odd),debt=s=>s.pay&&!s.pay.ok;
 const F={all:['Усі',()=>1],debt:['Чекаємо оплату',debt],miss:['Без показника',miss],odd:['Незвичне',odd]};
 const fail=e=>{busy=0;$('msg').hidden=false;$('msg').textContent='Не вдалося: '+(e.message||e)+' Натисніть «Оновити».';nav()};
-const API=H[1]?'https://script.google.com/macros/s/'+H[1]+'/exec':'',run=(f,ok,...a)=>{if(!API)return google.script.run.withSuccessHandler(r=>ok(JSON.parse(r))).withFailureHandler(fail)[f](KEY,...a);
+const API=KEY?'https://script.google.com/macros/s/'+(H[1]||'AKfycbzfYaLRmC6ki-b55tL4Fwa5F9ZYqkhRuDRQ0QOodm5TcqHoX7ZduzZdRi1vOTCKNISh')+'/exec':'',run=(f,ok,...a)=>{if(!API)return google.script.run.withSuccessHandler(r=>ok(JSON.parse(r))).withFailureHandler(fail)[f](KEY,...a);
  let r;fetch(API,{method:'POST',body:JSON.stringify({f,k:KEY,a}),credentials:'omit',referrerPolicy:'no-referrer'}).then(x=>x.text()).then(t=>{try{r=JSON.parse(t)}catch(e){throw Error('Google не віддав дані.')}if(r.err)throw Error(r.err);r=r.ok},e=>{throw Error('немає зв’язку.')}).then(()=>ok(r)).catch(fail)};
 function load(m,fresh){if(busy)return;busy=1;nav();$('msg').hidden=false;$('msg').textContent=D?'Оновлюю…':'Завантажую дані з таблиці…';run('getData',r=>{busy=0;D=r.data;$('ta').hidden=!r.admin;$('tc').hidden=!D.calc;$('msg').hidden=true;draw()},m||'',!!fresh)}
 function nav(){const i=D?D.months.indexOf(D.month):0;$('pv').disabled=busy||!D||i<1;$('nx').disabled=busy||!D||i>=D.months.length-1;$('mo').disabled=$('re').disabled=!!busy}
@@ -123,7 +123,7 @@ $('o').innerHTML=h+T+V+(K&&!on?`<p class="m" style="text-align:center">«Вис�
 function drawOne(){$('mo').innerHTML=D.months.slice().reverse().map(m=>`<option value="${m}">${mn(m)}</option>`).join('');$('mo').value=D.month;
  document.querySelector('nav').hidden=true;document.querySelector('main').style.paddingBottom='40px';$('lst').hidden=true;$('two').style.display='block';G=[];tab='s';cur=D.one;det();$('bk').hidden=true;$('det').style.position='static';
  $('det').insertAdjacentHTML('beforeend',`<p class="m" style="text-align:center">Дані станом на ${D.made}. Лише для перегляду.</p>`);show()}
-const lnk=k=>{const m=/\/s\/([\w-]+)\/exec$/.exec(A.url||'');return A.site&&m?A.site+'#'+m[1]+'.'+k:A.url+'?k='+k};
+const HOME='AKfycbzfYaLRmC6ki-b55tL4Fwa5F9ZYqkhRuDRQ0QOodm5TcqHoX7ZduzZdRi1vOTCKNISh',lnk=k=>{const m=/\/s\/([\w-]+)\/exec$/.exec(A.url||'');return A.site&&m?A.site+'#'+(m[1]==HOME?'':m[1]+'.')+k:A.url+'?k='+k};
 function graphs(){const c=D.tp,W=D.own,L=a=>a.at(-1),Y=a=>a.at(-13);
  if(!c){$('g').innerHTML='<h2>Графіки, група ND</h2><div class="cg">'+card(dn('Споживання: день і ніч, кВт',D.span.map(ml),W.day,W.night,'Уся висота стовпчика = спожито за місяць'))+card(yr('Цей рік проти минулих, кВт',W.years,W.rows,'Споживання групи ND по місяцях'))+'</div>';return}
  const x=c.m,p=a=>a.map(v=>v==null?null:v*100),k=(t,v,u,s)=>`<div class="c"><span>${t}</span><b>${v} <small>${u}</small></b><span>${s}</span></div>`,ago=x.at(-13),pc=a=>N(a*100,1)+'%',d=Y(c.all)?Math.round((L(c.all)/Y(c.all)-1)*100):null;
